@@ -2027,8 +2027,15 @@ html {
   outline-offset: -2px;
 }
 .prototype-frame .prototype-selected {
-  outline: 2px solid #2844fa;
-  outline-offset: -2px;
+  background-color: #233df1 !important;
+  border-color: #233df1 !important;
+  color: #dcfd42 !important;
+}
+
+.prototype-frame .prototype-selected p,
+.prototype-frame .prototype-selected span,
+.prototype-frame .prototype-selected [data-node-id] {
+  color: #dcfd42 !important;
 }
 .prototype-scroll {
   scrollbar-width: none;
