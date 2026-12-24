@@ -251,9 +251,16 @@ function prepare(root, screen) {
       for (const item of element.children) {
         if (!item.dataset.nodeId || item.dataset.control !== undefined || !item.textContent.trim()) continue;
         item.dataset.toggle = name === "선택 옵션" ? "single" : "multiple";
-        const selected = selections.get(item.dataset.nodeId);
-        item.setAttribute("aria-pressed", String(selected ?? (item.dataset.name ?? "").includes("선택됨")));
-        if (selected) item.classList.add("prototype-selected");
+        const selected = selections.has(item.dataset.nodeId)
+          ? selections.get(item.dataset.nodeId)
+          : (item.dataset.name ?? "").includes("선택됨") ||
+            (screen.id === nodeId(5211) && item.dataset.name === "휴대폰 케이스");
+        selections.set(item.dataset.nodeId, selected);
+        item.setAttribute("aria-pressed", String(selected));
+        const imageChoice = ["무드 선택 행", "캐릭터 스타일 선택 행", "표현 방식 선택 행", "조건 기반 추천 카드 행"]
+          .includes(name);
+        if (imageChoice) item.classList.add("prototype-image-choice");
+        if (selected) item.classList.add(imageChoice ? "prototype-image-selected" : "prototype-selected");
         markControl(item);
       }
     }
@@ -370,8 +377,10 @@ function toggleControl(root, element) {
       selections.set(sibling.dataset.nodeId, false);
     }
   }
-  element.classList.toggle("prototype-selected", active);
-  element.classList.toggle("prototype-active", active);
+  const selectedClass = element.classList.contains("prototype-image-choice")
+    ? "prototype-image-selected"
+    : "prototype-selected";
+  element.classList.toggle(selectedClass, active);
   element.setAttribute("aria-pressed", String(active));
   selections.set(element.dataset.nodeId, active);
   if (current === nodeId(6212)) filterSearch(root, active && element.textContent.trim() !== "전체" ? element.textContent.trim() : "");

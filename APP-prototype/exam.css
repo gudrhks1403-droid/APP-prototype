@@ -2037,6 +2037,20 @@ html {
 .prototype-frame .prototype-selected [data-node-id] {
   color: #dcfd42 !important;
 }
+
+.prototype-image-choice > :first-child {
+  position: relative;
+}
+
+.prototype-image-selected > :first-child::after {
+  position: absolute;
+  inset: 0;
+  border: 3px solid #233df1;
+  background: rgb(35 61 241 / 24%);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
 .prototype-scroll {
   scrollbar-width: none;
   overscroll-behavior: contain;
