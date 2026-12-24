@@ -371,6 +371,7 @@ function toggleControl(root, element) {
     }
   }
   element.classList.toggle("prototype-selected", active);
+  element.classList.toggle("prototype-active", active);
   element.setAttribute("aria-pressed", String(active));
   selections.set(element.dataset.nodeId, active);
   if (current === nodeId(6212)) filterSearch(root, active && element.textContent.trim() !== "전체" ? element.textContent.trim() : "");
